@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Ayang ♡</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ color:#f8f0e8;
+ font-family:Georgia,serif;
+ background:
+ radial-gradient(circle at 15% 10%,#394a68,transparent 35%),
+ radial-gradient(circle at 90% 80%,#49384d,transparent 35%),
+ linear-gradient(145deg,#0b1220,#1b2940,#101827);
+ overflow-x:hidden;
+}
+.sparkle{
+ position:fixed;
+ color:#e5c58e;
+ pointer-events:none;
+ animation:twinkle 3s infinite alternate;
+ z-index:1;
+}
+@keyframes twinkle{
+ from{opacity:.2;transform:scale(.7) rotate(0)}
+ to{opacity:1;transform:scale(1.3) rotate(45deg)}
+}
+.card{
+ width:min(92%,760px);
+ margin:35px auto;
+ padding:35px 25px;
+ border:1px solid #e5c58e66;
+ border-radius:25px;
+ background:linear-gradient(145deg,#1d2b42ed,#111b2ded);
+ box-shadow:0 20px 70px #0008;
+ position:relative;
+ z-index:2;
+}
+.center{text-align:center}
+.gold{color:#e5c58e;font-style:italic}
+.small{
+ font:12px Arial;
+ letter-spacing:4px;
+ color:#e5c58e;
+ text-transform:uppercase;
+}
+h1{font-size:clamp(40px,9vw,65px);font-weight:normal}
+h2{font-size:clamp(30px,7vw,45px);font-weight:normal}
+h3{color:#e5c58e;font-weight:normal;font-size:25px}
+p{line-height:1.9;color:#e0e4eb;font-size:16px}
+.sub{font:14px/1.8 Arial;color:#bac5d3}
+.hidden{display:none!important}
+button{
+ cursor:pointer;
+ font-family:Arial;
+}
+.btn{
+ border:1px solid #e5c58e;
+ border-radius:40px;
+ padding:14px 23px;
+ background:linear-gradient(120deg,#e5c58e,#c59b68);
+ color:#172238;
+ font-weight:bold;
+ margin:5px;
+}
+.ghost{
+ background:transparent;
+ color:white;
+ border:1px solid #ffffff55;
+}
+.btn:hover{transform:translateY(-2px)}
+.rule{
+ width:65px;
+ height:1px;
+ background:#e5c58e;
+ margin:25px auto;
+}
+.screen{
+ min-height:95vh;
+ display:flex;
+ align-items:center;
+}
+.progress{
+ height:3px;
+ background:#ffffff20;
+ margin-bottom:25px;
+}
+.bar{
+ height:100%;
+ width:0;
+ background:#e5c58e;
+ transition:.4s;
+}
+.question{
+ font-size:30px;
+ line-height:1.4;
+}
+.choice{
+ width:100%;
+ padding:16px;
+ margin:6px 0;
+ text-align:left;
+ border-radius:13px;
+ border:1px solid #ffffff30;
+ background:#ffffff09;
+ color:white;
+ font-size:15px;
+}
+.choice:hover{
+ border-color:#e5c58e;
+ background:#e5c58e15;
+}
+.feedback{
+ color:#d9a9ba;
+ min-height:30px;
+ margin-top:15px;
+ font:14px Arial;
+}
+input{
+ width:100%;
+ padding:16px;
+ background:#101a2b;
+ border:1px solid #ffffff55;
+ border-radius:12px;
+ color:white;
+ font-size:16px;
+}
+.nav{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin:25px 0;
+}
+.nav button{
+ flex:1;
+ min-width:110px;
+ padding:12px;
+ border-radius:30px;
+ border:1px solid #ffffff30;
+ background:#ffffff08;
+ color:white;
+}
+.nav button.active{
+ background:#e5c58e;
+ color:#172238;
+}
+.panel{
+ background:#ffffff08;
+ border:1px solid #ffffff25;
+ border-radius:18px;
+ padding:22px;
+ min-height:250px;
+}
+.signature{
+ color:#e5c58e;
+ font-size:21px;
+ font-style:italic;
+ margin-top:25px;
+}
+.balloons{
+ display:flex;
+ justify-content:center;
+ align-items:flex-end;
+ gap:13px;
+ height:180px;
+ padding:20px 0;
+}
+.balloon{
+ width:65px;
+ height:90px;
+ border:0;
+ border-radius:50%;
+ color:white;
+ font-size:23px;
+ box-shadow:inset -8px -8px 15px #0004,
+ inset 8px 8px 12px #ffffff55;
+ animation:float 2.5s infinite alternate;
+ position:relative;
+}
+.balloon:nth-child(1){background:#c9a46e}
+.balloon:nth-child(2){background:#d9a9ba;height:105px}
+.balloon:nth-child(3){background:#829fbe}
+.balloon:nth-child(4){background:#a995c4;height:98px}
+.balloon:after{
+ content:"";
+ position:absolute;
+ height:35px;
+ width:1px;
+ background:#ffffff99;
+ top:100%;
+ left:50%;
+}
+@keyframes float{
+ to{transform:translateY(-13px) rotate(5deg)}
+}
+.balloon.popped{
+ animation:pop .3s forwards;
+}
+@keyframes pop{
+ 50%{transform:scale(1.5)}
+ 100%{transform:scale(0);opacity:0}
+}
+.confetti{
+ position:absolute;
+ top:45%;
+ left:50%;
+ font-size:22px;
+ pointer-events:none;
+ animation:burst 1.5s forwards;
+}
+@keyframes burst{
+ to{
+  transform:translate(var(--x),var(--y)) rotate(500deg);
+  opacity:0;
+ }
+}
+.birthday{
+ color:#e5c58e;
+ font-size:clamp(28px,7vw,43px);
+ text-shadow:0 0 20px #e5c58e77;
+ animation:appear .8s;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<span class="sparkle" style="top:10%;left:8%">✧</span>
+<span class="sparkle" style="top:30%;right:8%;font-size:25px">✦</span>
+<span class="sparkle" style="bottom:20%;left:12%;font-size:20px">✧</span>
+<span class="sparkle" style="bottom:10%;right:15%;font-size:25px">✦</span>
+
+<!-- MASUKKAN FILE LAGU DI FOLDER YANG SAMA -->
+<audio id="music" loop>
+ <source src="lagu-ayang.mp3" type="audio/mpeg">
+</audio>
+
+<!-- COVER -->
+<section class="screen" id="cover">
+<div class="card center">
+ <div class="small">A little birthday surprise</div>
+ <div style="font-size:35px;color:#e5c58e;margin:20px">✦ · ✧ · ✦</div>
+ <h1>For my<br><span class="gold">favorite person.</span></h1>
+ <div class="rule"></div>
+ <p class="sub">
+ Ada sesuatu yang aku siapkan khusus untuk kamu.
+ Sebuah kejutan kecil berisi doa, cerita,
+ dan banyak rasa sayang dari aku.
+ </p>
+ <button class="btn" onclick="startQuiz()">Buka kejutan ♡</button>
+ <button class="btn ghost" onclick="playMusic()">♫ Putar lagu</button>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section class="screen hidden" id="quiz">
+<div class="card">
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="small" id="number"></div>
+ <div class="question" id="question"></div>
+ <div id="answers"></div>
+ <div class="feedback" id="feedback"></div>
+
+ <div id="dateArea" class="hidden">
+  <p class="sub">Tulis tanggal lahirmu dengan benar, ya.</p>
+  <input id="birth" placeholder="30 November 2002">
+  <button class="btn" onclick="checkBirth()">Lanjutkan ♡</button>
+ </div>
+</div>
+</section>
+
+<!-- UCAPAN -->
+<section class="screen hidden" id="main">
+<div class="card">
+ <div class="small">30 November · Your special day</div>
+ <h2>Happy 24th Birthday,<br><span class="gold">Ayang.</span></h2>
+ <p class="sub">Hari ini adalah tentang kamu. Tentang seseorang yang punya tempat istimewa di hati aku.</p>
+
+ <div class="nav">
+  <button class="active" onclick="showTab('kamu',this)">Tentang kamu</button>
+  <button onclick="showTab('doa',this)">Doa untukmu</button>
+  <button onclick="showTab('hubungan',this)">Tentang kita</button>
+  <button onclick="showTab('kado',this)">Kado kecil ♡</button>
+ </div>
+
+ <div class="panel" id="content"></div>
+
+ <div class="center">
+  <button class="btn ghost" onclick="playMusic()">♫ Putar / Jeda lagu</button>
+ </div>
+</div>
+</section>
+
+<script>
+const questions=[
+ {
+ q:"Coba tebak, aku ini siapa?",
+ a:["Teman kamu","Pacar kamu","Calon masa depan kamu"],
+ c:2,
+ w:"Yah, salah… masa belum tahu sih? Coba lagi, hehe."
+ },
+ {
+ q:"Tanggal lahir aku tanggal berapa?",
+ a:["20 Januari","22 Januari","24 Januari"],
+ c:2,
+ w:"Belum tepat, sayang. Ingat-ingat lagi, ya."
+ },
+ {
+ q:"Sayang aku nggak, hayo?",
+ a:["Sayang banget","Biasa aja","Nggak sayang"],
+ c:0,
+ w:"Yah, kok jawab begitu? Ulangi, dong. Hehe."
+ },
+ {
+ q:"Aku biasanya manggil kamu apa?",
+ a:["Ndull","Ayang","Beb"],
+ c:1,
+ w:"Salahh. Panggilan spesial dari aku yang mana?"
+ },
+ {
+ q:"Sekarang, tulis tanggal lahirmu.",
+ date:true
+ }
+];
+
+let index=0;
+
+function startQuiz(){
+ cover.classList.add("hidden");
+ quiz.classList.remove("hidden");
+ render();
+}
+
+function render(){
+ let q=questions[index];
+ number.innerText=`PERTANYAAN ${index+1} DARI 5`;
+ bar.style.width=(index/5*100)+"%";
+ question.innerText=q.q;
+ feedback.innerText="";
+ answers.innerHTML="";
+ dateArea.classList.toggle("hidden",!q.date);
+ answers.classList.toggle("hidden",!!q.date);
+
+ if(q.date){
+  birth.value="";
+  return;
+ }
+
+ q.a.forEach((answer,i)=>{
+  let b=document.createElement("button");
+  b.className="choice";
+  b.innerText=answer;
+  b.onclick=()=>choose(i);
+  answers.appendChild(b);
+ });
+}
+
+function choose(i){
+ let q=questions[index];
+ if(i===q.c){
+  feedback.style.color="#b9d9c2";
+  feedback.innerText="Yeay, benar! Kamu masih ingat. ♡";
+  setTimeout(next,850);
+ }else{
+  feedback.innerText=q.w;
+ }
+}
+
+function checkBirth(){
+ let value=birth.value.toLowerCase().trim().replace(/\s+/g," ");
+ if([
+  "30 november 2002",
+  "30-11-2002",
+  "30/11/2002",
+  "30 nov 2002"
+ ].includes(value)){
+  feedback.innerText="Benar! Sekarang waktunya kejutanmu ♡";
+  setTimeout(next,900);
+ }else{
+  feedback.innerText="Hehe, coba tulis lagi tanggal lahirmu.";
+ }
+}
+
+function next(){
+ index++;
+ if(index<questions.length){
+  render();
+ }else{
+  quiz.classList.add("hidden");
+  main.classList.remove("hidden");
+  showTab("kamu",document.querySelector(".nav button"));
+ }
+}
+
+const tabs={
+
+kamu:`
+<div class="small">A little story about you</div>
+<h3>Dari hari pertama sampai 24 tahun</h3>
+
+<p>
+30 November 2002. Tepat pada hari itu seorang laki-laki
+hadir ke dunia. Mungkin saat itu belum ada yang tahu
+akan jadi seperti apa perjalanan hidupmu, hal-hal apa
+yang akan kamu temui, dan sejauh apa kamu akan melangkah.
+Tapi hari demi hari kamu tumbuh. Dari seorang anak kecil
+yang punya banyak rasa ingin tahu, menjadi seseorang
+yang belajar memahami dunia, menghadapi banyak hal,
+dan perlahan membentuk dirinya sendiri.
+</p>
+
+<p>
+Sekarang kamu sudah sampai di usia 24 tahun.
+Dua puluh empat tahun bukan perjalanan yang sebentar,
+sayang. Ada banyak cerita yang mungkin nggak semuanya
+aku tahu. Ada hari-hari yang dipenuhi tawa, ada juga
+hari ketika kamu harus kuat meskipun sebenarnya lelah.
+Ada harapan yang berhasil kamu capai, ada rencana yang
+mungkin belum berjalan sesuai keinginan, dan ada hal-hal
+yang diam-diam mengajarkanmu menjadi lebih dewasa.
+</p>
+
+<p>
+Aku memang nggak ada di setiap bagian perjalananmu
+sejak awal. Aku nggak ikut melihat kamu tumbuh dari kecil,
+nggak tahu semua cerita masa sekolahmu, atau semua hal
+yang pernah membuatmu menangis dan tertawa.
+Tapi aku bersyukur karena di perjalanan hidupmu yang
+sekarang, aku diberi kesempatan untuk mengenalmu,
+mendengar ceritamu, melihat sisi baik dan kurangmu,
+serta menjadi salah satu orang yang ingin menyaksikan
+kamu terus bertumbuh.
+</p>
+
+<p>
+Terima kasih sudah bertahan sampai hari ini.
+Terima kasih untuk semua usaha yang mungkin nggak
+selalu dilihat orang lain. Jangan terlalu keras sama
+diri sendiri, ya. Kamu juga boleh istirahat, boleh merasa
+lelah, dan boleh punya hari yang nggak sempurna.
+Aku harap kamu selalu ingat bahwa perjalananmu masih
+panjang dan masih banyak hal indah yang menunggu
+di depan sana.
+</p>
+
+<p>
+Selamat bertambah usia, laki-laki baik.
+Semoga di usia 24 ini kamu semakin mengenal dirimu
+sendiri, semakin yakin dengan langkah yang kamu pilih,
+dan semakin dekat dengan semua impian yang sedang
+kamu usahakan. Aku bangga sama kamu, bukan hanya
+karena apa yang berhasil kamu capai, tapi juga karena
+kamu sudah sampai sejauh ini.
+</p>
+
+<p>
+Semoga kamu selalu punya alasan untuk tersenyum
+dan selalu merasa cukup dicintai. ♡
+</p>
+`,
+
+doa:`
+<div class="small">My wishes for you</div>
+<h3>Doa-doa baik untukmu</h3>
+
+<p>
+Di hari ulang tahunmu ini, ada banyak sekali doa baik
+yang ingin aku titipkan untukmu. Yang pertama, semoga
+Allah selalu melindungi kamu di mana pun kamu berada.
+Semoga setiap langkahmu berada dalam penjagaan-Nya,
+setiap perjalananmu diberi keselamatan, dan setiap
+keputusan yang kamu ambil diberi petunjuk menuju
+hal yang baik.
+</p>
+
+<p>
+Semoga Allah memberikan kamu kesehatan, umur yang
+panjang dan berkah, hati yang tenang, pikiran yang jernih,
+serta tubuh yang selalu dikuatkan untuk menjalani hari-hari.
+Semoga rezekimu dilapangkan, pekerjaan dan segala
+urusanmu dimudahkan, dan pintu-pintu kebaikan selalu
+terbuka untukmu dari arah yang nggak pernah kamu sangka.
+</p>
+
+<p>
+Untuk semua impian yang sedang kamu perjuangkan,
+semoga satu per satu Allah dekatkan. Kalau ada sesuatu
+yang belum bisa kamu miliki sekarang, semoga Allah ganti
+dengan sesuatu yang jauh lebih baik di waktu yang paling
+tepat. Semoga setiap usaha yang kamu lakukan nggak
+berakhir sia-sia. Semoga lelahmu menjadi berkah dan
+setiap proses yang kamu jalani membawa kamu semakin
+dekat dengan kehidupan yang kamu cita-citakan.
+</p>
+
+<p>
+Kalau suatu hari kamu merasa gagal, semoga kamu
+nggak kehilangan keberanian untuk mencoba lagi.
+Kalau kamu sedang sedih, semoga Allah hadirkan
+ketenangan. Kalau kamu sedang bingung menentukan
+arah, semoga Allah tunjukkan jalan yang terbaik.
+Dan kalau kamu sedang bahagia, semoga rasa syukur
+selalu memenuhi hatimu.
+</p>
+
+<p>
+Aku juga berdoa semoga kamu selalu dikelilingi
+orang-orang yang tulus, yang menyayangimu tanpa
+banyak tuntutan, yang mendukungmu dalam kebaikan,
+dan yang mengingatkanmu ketika kamu mulai lelah.
+Semoga hal-hal baik selalu menemukan jalannya
+untuk datang kepadamu.
+</p>
+
+<p>
+Jangan lupa bahagia, ya, sayang. Jangan lupa menjaga
+diri dan jangan lupa bersyukur atas dirimu sendiri.
+Semoga semua doa yang kamu ucapkan dalam diam,
+bahkan yang belum sempat kamu ceritakan kepada
+siapa pun, Allah kabulkan satu per satu.
+Aamiin ya Rabbal 'alamin. ♡
+</p>
+`,
+
+hubungan:`
+<div class="small">A little note about us</div>
+<h3>Untuk hubungan kita</h3>
+
+<p>
+Untuk hubungan kita, aku punya banyak harapan sederhana
+yang semoga bisa kita wujudkan bersama. Aku berharap
+kita bisa terus berjalan berdampingan, bukan hanya ketika
+semuanya terasa mudah dan menyenangkan, tetapi juga
+ketika ada hari-hari yang membuat kita harus lebih banyak
+bersabar dan saling mengerti.
+</p>
+
+<p>
+Aku tahu hubungan nggak selalu berisi hal-hal manis.
+Akan ada perbedaan pendapat, salah paham, rasa lelah,
+atau keadaan yang mungkin nggak sesuai dengan apa
+yang kita inginkan. Tapi aku berharap, sebesar apa pun
+masalah yang datang, kita tetap mau duduk bersama
+untuk membicarakannya. Semoga kita nggak memilih
+diam terlalu lama, nggak membiarkan ego menjadi
+lebih besar daripada rasa sayang, dan nggak mudah
+menyerah hanya karena sedang ada masalah.
+</p>
+
+<p>
+Aku ingin kita menjadi dua orang yang sama-sama belajar.
+Belajar memahami cara masing-masing menunjukkan
+rasa sayang, belajar menghargai kesibukan dan waktu
+satu sama lain, belajar meminta maaf tanpa harus
+menunggu siapa yang memulai, dan belajar memperbaiki
+sesuatu tanpa saling menyakiti.
+</p>
+
+<p>
+Semoga hubungan ini selalu dipenuhi kejujuran dan
+rasa percaya. Semoga kita bisa menjaga hati, menjaga
+ucapan, dan menjaga apa yang sudah kita bangun bersama.
+Aku berharap kamu selalu merasa dihargai dan diterima
+ketika bersamaku, sama seperti aku juga ingin merasa
+aman dan nyaman ketika bersamamu.
+</p>
+
+<p>
+Aku nggak meminta kita menjadi pasangan yang sempurna.
+Aku hanya berharap kita tetap menjadi dua orang yang
+punya kemauan untuk saling memilih setiap hari.
+Ketika sedang bahagia, semoga kita nggak lupa bersyukur.
+Ketika sedang sulit, semoga kita nggak lupa alasan
+kenapa dulu kita memulai semuanya.
+</p>
+
+<p>
+Semoga Allah menjaga hubungan kita, menjauhkan kita
+dari hal-hal yang bisa merusak, melembutkan hati kita
+ketika sedang keras, dan selalu membimbing langkah kita
+menuju sesuatu yang baik. Kalau memang kita ditakdirkan
+untuk berjalan lebih jauh bersama, semoga Allah mudahkan
+jalannya dan kuatkan kita untuk menjaganya.
+</p>
+
+<p>
+Terima kasih sudah menjadi bagian dari hari-hariku,
+ayang. Terima kasih untuk perhatian, waktu, cerita,
+dan hal-hal kecil yang mungkin terlihat sederhana
+tetapi berarti buat aku. Aku masih ingin membuat
+banyak kenangan sama kamu.
+</p>
+
+<div class="signature">Aku sayang kamu, hari ini dan seterusnya. ♡</div>
+`,
+
+kado:`
+<div class="small">A little birthday magic</div>
+<h3>Letuskan semua balonnya, ayang!</h3>
+<p class="sub">Klik satu per satu sampai semuanya meletus.
+Ada kejutan kecil di baliknya. ♡</p>
+
+<div class="balloons" id="balloons">
+ <button class="balloon" onclick="pop(this)">✦</button>
+ <button class="balloon" onclick="pop(this)">♡</button>
+ <button class="balloon" onclick="pop(this)">✧</button>
+ <button class="balloon" onclick="pop(this)">✦</button>
+</div>
+
+<div id="giftMessage" class="hidden center">
+ <div class="ornament">✧ ✦ ✧</div>
+ <div class="birthday">Happy Birthday Sayangku ♡</div>
+ <p>
+ Untuk laki-laki yang hari ini sedang bertambah usia.
+ Semoga hari-harimu dipenuhi hal-hal baik, langkahmu
+ selalu dimudahkan, dan hatimu selalu punya alasan
+ untuk bahagia. Terima kasih sudah hadir di hidup aku.
+ Aku sayang kamu, ayang.
+ </p>
+ <div class="signature">With all my love, always.</div>
+</div>
+`
+};
+
+function showTab(name,button){
+ content.innerHTML=tabs[name];
+ document.querySelectorAll(".nav button")
+ .forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+}
+
+function pop(el){
+ if(el.classList.contains("popped"))return;
+ el.classList.add("popped");
+
+ const area=document.getElementById("balloons");
+ const symbols=["✦","✧","♡","✨","·"];
+
+ for(let i=0;i<28;i++){
+  let c=document.createElement("span");
+  c.className="confetti";
+  c.textContent=symbols[i%symbols.length];
+  c.style.setProperty("--x",(Math.random()*330-165)+"px");
+  c.style.setProperty("--y",(Math.random()*-230-30)+"px");
+  c.style.color=["#e5c58e","#d9a9ba","#9bb6d1","#fff"][i%4];
+  area.appendChild(c);
+  setTimeout(()=>c.remove(),1600);
+ }
+
+ if(document.querySelectorAll(".balloon:not(.popped)").length===0){
+  setTimeout(()=>{
+   giftMessage.classList.remove("hidden");
+  },550);
+ }
+}
+
+function playMusic(){
+ const music=document.getElementById("music");
+ if(music.paused){
+  music.play().catch(()=>alert("Tekan tombol lagi untuk memutar lagu."));
+ }else{
+  music.pause();
+ }
+}
+</script>
+
+</body>
+</html>
